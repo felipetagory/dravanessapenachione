@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Mensagens Clínica" />
+  <meta name="theme-color" content="#2F5D50" />
+  <title>Atalhos WhatsApp — Clínica Vanessa Penachione</title>
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --card: #FFFFFF;
+      --primary: #2F5D50;
+      --primary-dark: #23473D;
+      --primary-soft: #E8F0ED;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --success: #15803D;
+      --success-soft: #DCFCE7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 14px 40px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 4px;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .input-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      font-size: 1rem;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      background: #FAFAFA;
+      color: var(--text);
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      background: #FFF;
+    }
+
+    .btn-clear {
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      background: #F3F4F6;
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: fit-content;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFF;
+    }
+
+    .blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .block-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .block-card.copied {
+      border-color: var(--success);
+      background: #FAFFFB;
+    }
+
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .block-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .block-card.copied .block-badge {
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .block-text {
+      font-size: 0.96rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin: 0 0 12px;
+      user-select: text;
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFF;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    .btn-copy:active {
+      transform: scale(0.99);
+    }
+
+    .block-card.copied .btn-copy {
+      background: var(--success);
+    }
+
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Atalhos de Mensagem</h1>
+      <p>Clínica Vanessa Penachione</p>
+    </header>
+
+    <div class="input-card">
+      <label for="patientName">Nome do paciente</label>
+      <div class="input-row">
+        <input id="patientName" type="text" placeholder="Ex.: Maria" autocomplete="off" />
+        <button class="btn-clear" type="button" onclick="clearName()">Limpar</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-template="social" onclick="selectTemplate('social')">Valor Social</button>
+      <button class="tab-btn" type="button" data-template="resgate" onclick="selectTemplate('resgate')">Resgate</button>
+      <button class="tab-btn" type="button" data-template="boasvindas" onclick="selectTemplate('boasvindas')">Boas-vindas</button>
+    </div>
+
+    <div id="blocksContainer" class="blocks"></div>
+
+    <footer>
+      Dica no celular: toque em <strong>Compartilhar / Menu</strong> e escolha
+      <strong>"Adicionar à tela de início"</strong> para usar como aplicativo.
+    </footer>
+  </div>
+
+  <script>
+    const TEMPLATES = {
+      social: [
+        {
+          label: "Bloco 1 — Acolhimento",
+          build: (name) =>
+            name
+              ? `Entendo perfeitamente, ${name}. O mais importante é que você não fique sem o suporte psicológico neste momento.`
+              : `Entendo perfeitamente. O mais importante é que você não fique sem o suporte psicológico neste momento.`,
+        },
+        {
+          label: "Bloco 2 — Rede de Valor Social",
+          build: () =>
+            `Como faço questão de acolher quem me procura mesmo quando o valor particular não cabe no orçamento agora, trabalho em parceria com outras psicólogas qualificadas e de minha total confiança que atendem por valores sociais.`,
+        },
+        {
+          label: "Bloco 3 — Encaminhamento",
+          build: () =>
+            `Se você quiser, posso te encaminhar para uma delas agora mesmo para que você consiga iniciar seu acompanhamento com tranquilidade. Faz sentido para você?`,
+        },
+      ],
+      resgate: [
+        {
+          label: "Bloco 1 — Retomada leve",
+          build: (name) =>
+            name
+              ? `Oi, ${name}! Tudo bem? Passando para saber se ainda faz sentido conversarmos sobre o seu atendimento.`
+              : `Oi, tudo bem? Passando para saber se ainda faz sentido conversarmos sobre o seu atendimento.`,
+        },
+        {
+          label: "Bloco 2 — Como funciona",
+          build: () =>
+            `Aqui trabalhamos com uma primeira avaliação para entender bem o que você está vivendo e indicar o melhor plano terapêutico (e, caso decida seguir, a avaliação já entra no pacote).`,
+        },
+        {
+          label: "Bloco 3 — Convite",
+          build: () =>
+            `Se tiver qualquer dúvida sobre horários ou formatos, fico à disposição por aqui!`,
+        },
+      ],
+      boasvindas: [
+        {
+          label: "Bloco 1 — Boas-vindas",
+          build: (name) =>
+            name
+              ? `Olá, ${name}! Seja muito bem-vindo(a) à Clínica Vanessa Penachione.`
+              : `Olá, tudo bem? Seja muito bem-vindo(a) à Clínica Vanessa Penachione.`,
+        },
+        {
+          label: "Bloco 2 — Escuta inicial",
+          build: () =>
+            `Me conta brevemente o que está te incomodando ou o que te fez buscar atendimento psicológico neste momento?`,
+        },
+        {
+          label: "Bloco 3 — Formato",
+          build: () =>
+            `Você prefere atendimento presencial aqui em Americana ou online?`,
+        },
+      ],
+    };
+
+    let currentTemplate = "social";
+    let copiedState = {};
+
+    const nameInput = document.getElementById("patientName");
+    const blocksContainer = document.getElementById("blocksContainer");
+
+    nameInput.addEventListener("input", () => {
+      copiedState = {};
+      renderBlocks();
+    });
+
+    function clearName() {
+      nameInput.value = "";
+      copiedState = {};
+      renderBlocks();
+      nameInput.focus();
+    }
+
+    function selectTemplate(key) {
+      currentTemplate = key;
+      copiedState = {};
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.template === key);
+      });
+      renderBlocks();
+    }
+
+    function renderBlocks() {
+      const rawName = nameInput.value.trim();
+      const blocks = TEMPLATES[currentTemplate];
+      blocksContainer.innerHTML = "";
+
+      blocks.forEach((block, idx) => {
+        const text = block.build(rawName);
+        const isCopied = Boolean(copiedState[idx]);
+
+        const card = document.createElement("div");
+        card.className = `block-card${isCopied ? " copied" : ""}`;
+
+        const header = document.createElement("div");
+        header.className = "block-header";
+
+        const badge = document.createElement("span");
+        badge.className = "block-badge";
+        badge.textContent = block.label;
+        header.appendChild(badge);
+
+        const p = document.createElement("p");
+        p.className = "block-text";
+        p.textContent = text;
+
+        const btn = document.createElement("button");
+        btn.className = "btn-copy";
+        btn.type = "button";
+        btn.textContent = isCopied ? "✓ Copiado!" : `Copiar Bloco ${idx + 1}`;
+        btn.addEventListener("click", () => copyText(text, idx));
+
+        card.appendChild(header);
+        card.appendChild(p);
+        card.appendChild(btn);
+        blocksContainer.appendChild(card);
+      });
+    }
+
+    async function copyText(text, idx) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      copiedState[idx] = true;
+      renderBlocks();
+    }
+
+    renderBlocks();
+  </script>
+</body>
+</html>
