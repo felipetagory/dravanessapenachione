@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+Disallow: /atalhos/
+Disallow: /wp-admin/
+Disallow: /cgi-bin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /atalhos/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /atalhos/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /atalhos/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /atalhos/
+
+Sitemap: https://vanessapenachione.com.br/sitemap.xml
