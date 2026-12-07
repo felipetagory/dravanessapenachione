@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Redireciona www para dominio canonico sem www (preservando query string / gclid)
+RewriteCond %{HTTP_HOST} ^www\.vanessapenachione\.com\.br$ [NC]
+RewriteRule ^(.*)$ https://vanessapenachione.com.br/$1 [R=301,L,QSA]
+
+# Redireciona /index.html na raiz para / (preservando query string / gclid)
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://vanessapenachione.com.br/ [R=301,L,QSA]
