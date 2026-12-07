@@ -7,3 +7,6 @@ RewriteRule ^(.*)$ https://vanessapenachione.com.br/$1 [R=301,L,QSA]
 # Redireciona /index.html na raiz para / (preservando query string / gclid)
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ https://vanessapenachione.com.br/ [R=301,L,QSA]
+
+# Redireciona antiga URL de relacionamento para a pagina atual
+RewriteRule ^relacionamentomulheres/?$ https://vanessapenachione.com.br/relacionamentoabusivo/ [R=301,L,NC]
